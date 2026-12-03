@@ -2,6 +2,8 @@
 
 > Rust wire codecs shared by VMLS/1 callers. Covers the application envelope, device bindings and capabilities around an MLS engine.
 
+Needs: Rust (no_std plus alloc with default features off). No network, no money, no account, no Nostr, no Lightning; it only encodes, decodes and verifies byte layouts.
+
 ## Documentation
 
 - [Codec scope](https://github.com/forgesworn/vmls-core/blob/main/README.md): Supported builds and conformance coverage.

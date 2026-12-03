@@ -5,6 +5,8 @@ bucket-padded inner record, the `leaf-binding/1` extension with its BIP-340
 and device-credential checks, the one-time KeyPackage capability record, the
 exporter-based derivations and the send-lane decision table.
 
+**Needs:** Rust (no_std plus alloc with default features off). No network, no money, no account, no Nostr, no Lightning; it only encodes, decodes and verifies byte layouts.
+
 Default builds support hosted callers. Disable default features to compile
 with `no_std + alloc`; an allocator is still required. This preserves the same
 canonical layouts and strict Ed25519 verifier. A target build alone does not
