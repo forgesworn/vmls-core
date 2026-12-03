@@ -43,7 +43,18 @@ jobs:
       - name: Dependency audit
         run: |
           cargo install cargo-audit --locked
-          cargo audit --file vmls-core/Cargo.lock
+          # RUSTSEC-2026-0620: curve25519-dalek 4.1.3 (through ed25519-dalek)
+          # can give wrong scalar multiplications on its AVX-512 backend, which
+          # 4.1.3 compiles only with a nightly compiler and uses only on AVX-512
+          # x86_64 CPUs. Every build in this workflow is stable; fail if that
+          # changes. Only 5.1.0 and later are patched. Consumers building with
+          # nightly on AVX-512 x86_64 should set
+          # --cfg curve25519_dalek_backend="serial" until then.
+          if grep -E '^[[:space:]]*(- run: )?(cargo \+nightly|rustup (toolchain install|default) nightly)|^[[:space:]]*- uses: [^ ]*rust-toolchain@nightly' "$GITHUB_WORKSPACE/.github/workflows/vmls-core.yml"; then
+            echo "RUSTSEC-2026-0620 exception requires stable builds" >&2
+            exit 1
+          fi
+          cargo audit --file vmls-core/Cargo.lock --ignore RUSTSEC-2026-0620
       - name: Independent Node vector reader
         run: |
           node --check vectors/verify-vmls.mjs
