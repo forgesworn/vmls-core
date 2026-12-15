@@ -25,7 +25,7 @@ hkdf = { version = "0.12.4", default-features = false }
 # Contract §5.1/§4.2 (2026-09-29): strict Ed25519 verification of slot and
 # witness receipts under the pinned Link node key. Same version as the
 # OpenMLS graph in vmls-mls; no default features (no std, no RNG).
-ed25519-dalek = { version = "=2.2.0", default-features = false }
+ed25519-dalek = { version = "=3.0.0", default-features = false }
 
 # Hosted callers retain the default. Disable it to share the same codecs and
 # strict verifier with no_std + alloc consumers; an allocator is still required.
